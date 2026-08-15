@@ -1,0 +1,1074 @@
+
+/* ================================================================
+   RON'S WORK — V43 REFINEMENT LAYER
+   Purpose: navigation clarity, hero centering, border reduction,
+   responsive hardening, and restrained brand-icon highlights.
+   Existing motion/interaction logic remains in script.js.
+   ================================================================ */
+
+:root{
+  --refined-ink:#090a08;
+  --refined-paper:#f3f0e8;
+  --refined-acid:#d8ff3e;
+  --refined-muted:rgba(245,242,235,.62);
+  --refined-dark-line:rgba(245,242,235,.08);
+  --refined-light-line:rgba(10,10,9,.10);
+}
+
+/* ---------- Background / surface discipline ---------- */
+
+html,
+body{
+  background:var(--refined-ink);
+}
+
+body{
+  background:
+    radial-gradient(circle at 14% 8%,rgba(216,255,62,.045),transparent 26rem),
+    radial-gradient(circle at 86% 46%,rgba(255,255,255,.025),transparent 34rem),
+    var(--refined-ink);
+}
+
+.grain{
+  opacity:.035!important;
+}
+
+main{
+  background:transparent;
+}
+
+/* ---------- Reusable favicon-logo highlight ---------- */
+
+.brand-refined::before,
+.start-project-button::before,
+.hero-primary-cta::before,
+.hero-secondary-cta::before,
+.contact-actions-minimal .button::before,
+.nav-overlay-links-refined a::before{
+  content:"";
+  width:13px;
+  height:13px;
+  flex:0 0 13px;
+  display:inline-block;
+  background:currentColor;
+  -webkit-mask:url("./favicon-mark.svg") center/contain no-repeat;
+  mask:url("./favicon-mark.svg") center/contain no-repeat;
+}
+
+.brand-refined::before{
+  width:15px;
+  height:15px;
+  flex-basis:15px;
+  color:var(--refined-acid);
+}
+
+/* ---------- Navigation ---------- */
+
+.site-header{
+  inset:max(12px,env(safe-area-inset-top)) 0 auto!important;
+}
+
+.nav-refined{
+  width:min(calc(100% - 32px),1180px)!important;
+  min-height:56px!important;
+  margin-inline:auto!important;
+  padding:0 8px 0 16px!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:24px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:rgba(8,9,7,.62)!important;
+  box-shadow:none!important;
+  backdrop-filter:blur(18px) saturate(1.05)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.05)!important;
+}
+
+.brand-refined{
+  min-width:max-content!important;
+  padding:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  justify-self:start;
+  color:var(--cream)!important;
+}
+
+.brand-refined .brand-word{
+  font-family:"Manrope",sans-serif!important;
+  font-size:.72rem!important;
+  font-weight:700!important;
+  line-height:1!important;
+  letter-spacing:.055em!important;
+}
+
+.nav-center-refined{
+  justify-self:center;
+  gap:clamp(20px,2.4vw,34px)!important;
+}
+
+.nav-center-refined a{
+  position:relative;
+  padding:20px 0;
+  color:rgba(245,242,235,.74)!important;
+  font-family:"DM Sans",sans-serif;
+  font-size:.71rem!important;
+  font-weight:600!important;
+  line-height:1;
+  letter-spacing:.025em!important;
+  text-shadow:none!important;
+}
+
+.nav-center-refined a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:14px;
+  height:1px;
+  background:var(--refined-acid);
+  transform:scaleX(0);
+  transform-origin:center;
+  transition:transform 180ms ease;
+}
+
+.nav-center-refined a:hover::after,
+.nav-center-refined a:focus-visible::after{
+  transform:scaleX(1);
+}
+
+.nav-center-refined a:hover,
+.nav-center-refined a:focus-visible{
+  color:var(--cream)!important;
+}
+
+.nav-actions-refined{
+  justify-self:end;
+  gap:12px!important;
+}
+
+.start-project-button{
+  min-height:44px!important;
+  padding:0 10px!important;
+  gap:8px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:rgba(245,242,235,.88)!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  font-family:"DM Sans",sans-serif;
+  font-size:.71rem!important;
+  font-weight:700!important;
+  letter-spacing:.02em!important;
+}
+
+.start-project-button::before{
+  color:var(--refined-acid);
+  transition:transform 180ms ease;
+}
+
+.start-project-button:hover,
+.start-project-button:focus-visible{
+  color:var(--cream)!important;
+  background:transparent!important;
+  transform:none!important;
+  outline:2px solid transparent!important;
+}
+
+.start-project-button:hover::before,
+.start-project-button:focus-visible::before{
+  transform:rotate(-8deg) scale(1.08);
+}
+
+.menu-button-refined{
+  display:none!important;
+  min-width:44px!important;
+  min-height:44px!important;
+  border:0!important;
+  background:transparent!important;
+}
+
+/* Mobile overlay: four clear destinations, no numbering, no arrows. */
+.nav-overlay-refined{
+  background:var(--refined-paper)!important;
+  transition:
+    clip-path 420ms cubic-bezier(.76,0,.24,1),
+    visibility 0s linear 420ms!important;
+}
+
+body.nav-open .nav-overlay-refined{
+  transition:
+    clip-path 420ms cubic-bezier(.76,0,.24,1),
+    visibility 0s!important;
+}
+
+.nav-overlay-refined .nav-overlay-inner{
+  min-height:100svh!important;
+  padding-top:max(92px,calc(env(safe-area-inset-top) + 72px))!important;
+  padding-bottom:max(28px,env(safe-area-inset-bottom))!important;
+}
+
+.nav-overlay-links-refined{
+  flex:1;
+  display:grid!important;
+  align-content:center;
+  gap:2px;
+  border:0!important;
+}
+
+.nav-overlay-links-refined a{
+  min-height:0!important;
+  padding:10px 0!important;
+  display:flex!important;
+  grid-template-columns:none!important;
+  align-items:center!important;
+  gap:13px!important;
+  border:0!important;
+  background:transparent!important;
+  color:var(--bg)!important;
+  transition:color 180ms ease,transform 180ms ease!important;
+}
+
+.nav-overlay-links-refined a::before{
+  width:16px;
+  height:16px;
+  flex-basis:16px;
+  color:var(--bg);
+  opacity:0;
+  transform:translateX(-6px);
+  transition:opacity 180ms ease,transform 180ms ease;
+}
+
+.nav-overlay-links-refined a:hover,
+.nav-overlay-links-refined a:focus-visible{
+  padding-left:0!important;
+  color:#24251f!important;
+  transform:translateX(6px);
+  outline:none!important;
+}
+
+.nav-overlay-links-refined a:hover::before,
+.nav-overlay-links-refined a:focus-visible::before{
+  opacity:1;
+  transform:none;
+}
+
+.nav-overlay-links-refined strong{
+  font-family:"Manrope",sans-serif!important;
+  font-size:clamp(2.7rem,10vw,5.8rem)!important;
+  font-weight:600!important;
+  line-height:.92!important;
+  letter-spacing:-.055em!important;
+}
+
+.nav-overlay-footer-refined{
+  padding-top:22px!important;
+  border-top:0!important;
+}
+
+.nav-overlay-footer-refined .nav-overlay-social{
+  gap:16px!important;
+}
+
+.nav-overlay-footer-refined a{
+  position:relative;
+  padding-bottom:3px;
+}
+
+.nav-overlay-footer-refined a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:1px;
+  background:currentColor;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 180ms ease;
+}
+
+.nav-overlay-footer-refined a:hover::after,
+.nav-overlay-footer-refined a:focus-visible::after{
+  transform:scaleX(1);
+}
+
+/* ---------- Hero: preserve the scroll effect, fix the composition ---------- */
+
+.hero-scroll-sticky{
+  place-items:center!important;
+  background:#050605!important;
+}
+
+.hero-scroll-sticky::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 43%,rgba(216,255,62,.075),transparent 23rem),
+    linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.18));
+}
+
+.hero-scroll-shell{
+  min-height:100svh!important;
+  width:min(100%,1440px)!important;
+  padding:
+    max(94px,calc(env(safe-area-inset-top) + 74px))
+    max(22px,env(safe-area-inset-right))
+    max(46px,env(safe-area-inset-bottom))
+    max(22px,env(safe-area-inset-left))!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(16px,2.4vh,26px)!important;
+}
+
+.hero-scroll-title{
+  width:min(100%,1260px)!important;
+  min-height:clamp(250px,34vw,390px)!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) clamp(152px,15.8vw,212px) minmax(0,1fr)!important;
+  column-gap:clamp(26px,3.6vw,54px)!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0 auto!important;
+}
+
+.hero-scroll-left,
+.hero-scroll-right{
+  min-width:0!important;
+  display:flex!important;
+  align-items:center!important;
+}
+
+.hero-scroll-left{
+  justify-content:flex-end!important;
+  text-align:right!important;
+}
+
+.hero-scroll-right{
+  justify-content:flex-start!important;
+  text-align:left!important;
+}
+
+.hero-scroll-word{
+  font-family:"Manrope",sans-serif!important;
+  font-size:clamp(4.7rem,10.5vw,10.8rem)!important;
+  font-weight:700!important;
+  line-height:.82!important;
+  letter-spacing:-.066em!important;
+}
+
+.hero-scroll-portrait{
+  width:100%!important;
+  max-width:212px!important;
+  margin:0 auto!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+.hero-scroll-copy{
+  width:min(100%,660px)!important;
+  max-width:660px!important;
+  margin:0 auto!important;
+  display:grid!important;
+  justify-items:center!important;
+  gap:10px!important;
+  text-align:center!important;
+}
+
+.hero-gap-eyebrow{
+  margin:0!important;
+  color:rgba(245,242,235,.78)!important;
+  font-family:"DM Sans",sans-serif!important;
+  font-size:.72rem!important;
+  font-weight:600!important;
+  line-height:1.4!important;
+  letter-spacing:.045em!important;
+  text-transform:uppercase;
+  text-align:center!important;
+}
+
+.hero-gap-summary{
+  max-width:58ch!important;
+  margin:0 auto!important;
+  color:rgba(245,242,235,.76)!important;
+  font-family:"DM Sans",sans-serif!important;
+  font-size:clamp(.88rem,1.2vw,1rem)!important;
+  font-weight:400!important;
+  line-height:1.65!important;
+  text-align:center!important;
+}
+
+.hero-cta-group{
+  margin-top:8px!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:8px!important;
+}
+
+.hero-cta-group .button{
+  min-height:46px!important;
+  padding:.78rem 1rem!important;
+  gap:8px!important;
+  border:0!important;
+  border-radius:0!important;
+  font-family:"DM Sans",sans-serif!important;
+  font-size:.69rem!important;
+  font-weight:700!important;
+  letter-spacing:.025em!important;
+}
+
+.hero-primary-cta{
+  background:var(--refined-acid)!important;
+  color:#11120e!important;
+}
+
+.hero-secondary-cta{
+  background:transparent!important;
+  color:rgba(245,242,235,.86)!important;
+}
+
+.hero-secondary-cta:hover,
+.hero-secondary-cta:focus-visible{
+  color:var(--refined-acid)!important;
+}
+
+.hero-scroll-hint{
+  left:50%!important;
+  right:auto!important;
+  bottom:max(18px,env(safe-area-inset-bottom))!important;
+  transform:translateX(-50%)!important;
+  justify-content:center!important;
+  color:rgba(245,242,235,.44)!important;
+  font-family:"DM Sans",sans-serif!important;
+  font-size:.54rem!important;
+  letter-spacing:.09em!important;
+}
+
+.hero-scroll-hint i{
+  width:28px!important;
+  background:rgba(216,255,62,.34)!important;
+}
+
+/* ---------- Remove nonessential strokes / boxed UI ---------- */
+
+.services{
+  border-block:0!important;
+}
+
+.case-media,
+.service-preview,
+.journey-stage,
+.testimonial-stage,
+.message-proof button,
+.contact-panel{
+  border-color:transparent!important;
+}
+
+.case-media,
+.service-preview,
+.journey-stage,
+.testimonial-stage,
+.contact-panel{
+  border-radius:0!important;
+}
+
+.case-media{
+  box-shadow:none!important;
+}
+
+.media-index,
+.media-action,
+.source-link{
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:rgba(10,10,9,.58)!important;
+}
+
+.trust-strip-grid{
+  border-top:0!important;
+}
+
+.trust-metrics{
+  border-left:0!important;
+  gap:clamp(18px,2vw,32px)!important;
+}
+
+.trust-metrics>div{
+  min-height:0!important;
+  padding:0!important;
+  border:0!important;
+}
+
+.case-proof{
+  border-top:0!important;
+}
+
+.case-proof>span{
+  margin-top:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+
+.case-proof dl>div{
+  border-bottom-color:var(--refined-dark-line)!important;
+}
+
+.secondary-work,
+.experience,
+.timeline{
+  border-top:0!important;
+}
+
+.timeline-item{
+  border-bottom-color:var(--refined-dark-line)!important;
+}
+
+.testimonial-person,
+.testimonial-person:hover,
+.testimonial-person.active{
+  border-color:transparent!important;
+}
+
+.testimonial-person:hover,
+.testimonial-person.active{
+  background:rgba(255,255,255,.025)!important;
+}
+
+.service-list{
+  border-top:0!important;
+}
+
+.service-row{
+  grid-template-columns:40px minmax(0,1fr) minmax(150px,.46fr)!important;
+  border-bottom-color:var(--refined-light-line)!important;
+}
+
+.service-row i{
+  display:none!important;
+}
+
+.process-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:clamp(24px,3.8vw,52px)!important;
+  border:0!important;
+}
+
+.process-grid li{
+  min-height:230px!important;
+  padding:0!important;
+  border:0!important;
+}
+
+.process-safeguards{
+  gap:10px 18px!important;
+}
+
+.process-safeguards span{
+  padding:0!important;
+  border:0!important;
+}
+
+.process-safeguards span::before{
+  content:"";
+  display:inline-block;
+  width:5px;
+  height:5px;
+  margin-right:8px;
+  border-radius:50%;
+  background:#60635b;
+  vertical-align:middle;
+}
+
+.journey-stage{
+  background:
+    radial-gradient(circle at 50% 30%,rgba(216,255,62,.055),transparent 34%),
+    rgba(255,255,255,.01)!important;
+}
+
+.journey-stage-meta{
+  border-top:0!important;
+}
+
+.journey-step{
+  border-bottom-color:var(--refined-dark-line)!important;
+}
+
+.toolmark-grid-core{
+  border:0!important;
+  gap:22px 14px!important;
+}
+
+.toolmark-grid-core .toolmark{
+  border:0!important;
+}
+
+.toolkit-disclosure{
+  border-top:1px solid var(--refined-light-line)!important;
+  border-bottom:0!important;
+}
+
+.toolkit-disclosure[open] summary{
+  border-bottom-color:var(--refined-light-line)!important;
+}
+
+.contact-panel{
+  box-shadow:none!important;
+}
+
+.contact-endline,
+.footer{
+  border-top-color:var(--refined-light-line)!important;
+}
+
+/* ---------- Responsive hardening ---------- */
+
+@media(max-width:1000px){
+  .nav-refined{
+    width:calc(100% - 28px)!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+  }
+
+  .nav-center-refined,
+  .start-project-button{
+    display:none!important;
+  }
+
+  .menu-button-refined{
+    display:inline-flex!important;
+  }
+
+  .nav-actions-refined{
+    grid-column:2;
+  }
+
+  .process-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+
+@media(max-width:700px){
+  .site-header{
+    inset:max(8px,env(safe-area-inset-top)) 0 auto!important;
+  }
+
+  .nav-refined{
+    width:calc(100% - 20px)!important;
+    min-height:52px!important;
+    padding:0 4px 0 12px!important;
+  }
+
+  .brand-refined::before{
+    width:14px;
+    height:14px;
+    flex-basis:14px;
+  }
+
+  .brand-refined .brand-word{
+    font-size:.68rem!important;
+  }
+
+  .hero-scroll-v14{
+    min-height:1000px!important;
+  }
+
+  .hero-scroll-shell{
+    min-height:100svh!important;
+    padding:
+      max(82px,calc(env(safe-area-inset-top) + 64px))
+      max(16px,env(safe-area-inset-right))
+      max(42px,env(safe-area-inset-bottom))
+      max(16px,env(safe-area-inset-left))!important;
+    gap:clamp(14px,2.3vh,22px)!important;
+  }
+
+  .hero-scroll-title{
+    width:100%!important;
+    min-height:clamp(176px,53vw,236px)!important;
+    grid-template-columns:minmax(0,1fr) clamp(74px,23vw,108px) minmax(0,1fr)!important;
+    column-gap:clamp(8px,2.6vw,14px)!important;
+  }
+
+  .hero-scroll-word{
+    font-size:clamp(1.9rem,10.8vw,3.1rem)!important;
+    letter-spacing:-.06em!important;
+  }
+
+  .hero-scroll-portrait{
+    width:100%!important;
+    max-width:108px!important;
+  }
+
+  .hero-scroll-copy{
+    width:min(100%,560px)!important;
+    gap:9px!important;
+  }
+
+  .hero-gap-eyebrow{
+    max-width:34ch;
+    font-size:.64rem!important;
+  }
+
+  .hero-gap-summary{
+    max-width:34ch!important;
+    font-size:.86rem!important;
+    line-height:1.55!important;
+  }
+
+  .hero-cta-group{
+    width:min(100%,330px)!important;
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:6px!important;
+  }
+
+  .hero-cta-group .button{
+    width:100%!important;
+  }
+
+  .hero-scroll-hint{
+    white-space:nowrap;
+  }
+
+  .trust-metrics{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:24px!important;
+  }
+
+  .service-stage{
+    grid-template-columns:1fr!important;
+  }
+
+  .service-row{
+    grid-template-columns:30px minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+
+  .service-row em{
+    grid-column:2;
+  }
+
+  .process-grid{
+    grid-template-columns:1fr!important;
+    gap:34px!important;
+  }
+
+  .process-grid li{
+    min-height:0!important;
+  }
+
+  .journey-stage,
+  .testimonial-stage,
+  .contact-panel{
+    border-radius:0!important;
+  }
+
+  .footer{
+    align-items:flex-start!important;
+  }
+}
+
+@media(max-width:380px){
+  .nav-refined{
+    width:calc(100% - 16px)!important;
+  }
+
+  .brand-refined{
+    gap:7px!important;
+  }
+
+  .brand-refined .brand-word{
+    font-size:.64rem!important;
+  }
+
+  .menu-label{
+    font-size:.57rem!important;
+  }
+
+  .hero-scroll-title{
+    grid-template-columns:minmax(0,1fr) clamp(68px,22vw,84px) minmax(0,1fr)!important;
+    column-gap:7px!important;
+  }
+
+  .hero-scroll-word{
+    font-size:clamp(1.78rem,10.5vw,2.6rem)!important;
+  }
+
+  .hero-scroll-portrait{
+    max-width:84px!important;
+  }
+}
+
+@media(max-height:520px) and (orientation:landscape){
+  .hero-scroll-shell{
+    min-height:100svh!important;
+    padding-top:max(68px,calc(env(safe-area-inset-top) + 58px))!important;
+    padding-bottom:max(26px,env(safe-area-inset-bottom))!important;
+    gap:8px!important;
+  }
+
+  .hero-scroll-title{
+    min-height:130px!important;
+    grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr)!important;
+    column-gap:10px!important;
+  }
+
+  .hero-scroll-word{
+    font-size:clamp(2rem,8vh,3.35rem)!important;
+  }
+
+  .hero-scroll-portrait{
+    max-width:78px!important;
+  }
+
+  .hero-gap-eyebrow{
+    font-size:.55rem!important;
+  }
+
+  .hero-gap-summary{
+    max-width:54ch!important;
+    font-size:.72rem!important;
+    line-height:1.35!important;
+  }
+
+  .hero-cta-group{
+    width:auto!important;
+    grid-template-columns:repeat(2,auto)!important;
+  }
+
+  .hero-cta-group .button{
+    width:auto!important;
+    min-height:40px!important;
+    padding:.58rem .8rem!important;
+  }
+
+  .hero-scroll-hint{
+    display:none!important;
+  }
+}
+
+/* Accessibility / motion fallback. */
+:focus-visible{
+  outline:2px solid var(--refined-acid);
+  outline-offset:3px;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .nav-overlay-refined,
+  .nav-center-refined a::after,
+  .brand-refined::before,
+  .start-project-button::before,
+  .nav-overlay-links-refined a,
+  .nav-overlay-links-refined a::before{
+    transition:none!important;
+  }
+
+  .hero-scroll-sticky::before{
+    background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.18));
+  }
+}
+
+
+/* Compact-height phones: keep the centered hero free of overlap. */
+@media(max-height:640px) and (max-width:700px){
+  .hero-scroll-hint{
+    display:none!important;
+  }
+}
+
+
+/* ================================================================
+   V44 — TRANSPARENT NAV + SINGLE HERO CTA + LANDING-PAGE LOGO
+   ================================================================ */
+
+/* Header content floats cleanly over the page — no filled nav panel. */
+.nav-refined{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+
+/* Use the exact landing-page favicon/logo artwork instead of a mask. */
+.brand-refined::before,
+.start-project-button::before,
+.hero-primary-cta::before,
+.contact-actions-minimal .button::before,
+.nav-overlay-links-refined a::before{
+  -webkit-mask:none!important;
+  mask:none!important;
+  background-color:transparent!important;
+  background-image:url("./assets/brand/favicon.png?v=44")!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:contain!important;
+}
+
+.brand-refined::before{
+  width:16px!important;
+  height:16px!important;
+  flex-basis:16px!important;
+}
+
+.start-project-button::before,
+.hero-primary-cta::before,
+.contact-actions-minimal .button::before{
+  width:12px!important;
+  height:12px!important;
+  flex-basis:12px!important;
+}
+
+.nav-overlay-links-refined a::before{
+  width:15px!important;
+  height:15px!important;
+  flex-basis:15px!important;
+}
+
+/* Hero has one compact conversion action only. */
+.hero-cta-group{
+  width:auto!important;
+  margin-top:8px!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:0!important;
+}
+
+.hero-cta-group .hero-primary-cta{
+  width:max-content!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:42px!important;
+  padding:.66rem .84rem!important;
+  white-space:nowrap!important;
+  line-height:1!important;
+}
+
+/* CTA labels stay compact instead of stretching to fill their divisions. */
+.button,
+.start-project-button{
+  width:max-content;
+  max-width:100%;
+  min-width:0!important;
+  min-height:40px;
+  padding:.64rem .82rem;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  white-space:nowrap;
+  line-height:1.05;
+}
+
+.start-project-button{
+  min-height:42px!important;
+  padding:.6rem .72rem!important;
+}
+
+.contact-actions-minimal{
+  align-items:flex-start!important;
+}
+
+.contact-actions-minimal .button{
+  width:max-content!important;
+  min-width:0!important;
+  padding:.66rem .84rem!important;
+}
+
+/* Keep the mobile CTA compact too — never turn it into a full-width slab. */
+@media(max-width:700px){
+  .hero-cta-group{
+    width:auto!important;
+    display:flex!important;
+  }
+
+  .hero-cta-group .button{
+    width:max-content!important;
+    max-width:calc(100vw - 32px)!important;
+  }
+
+  .brand-refined::before{
+    width:15px!important;
+    height:15px!important;
+    flex-basis:15px!important;
+  }
+}
+
+@media(max-width:360px){
+  .button,
+  .start-project-button{
+    font-size:.66rem!important;
+  }
+
+  .hero-cta-group .hero-primary-cta{
+    padding:.62rem .76rem!important;
+  }
+}
+
+
+/* ================================================================
+   V45 — BRAND MARK ONLY IN NAVBAR
+   The favicon/logo is intentionally limited to the RON'S WORK brand.
+   CTA buttons and navigation links remain text-only.
+   ================================================================ */
+
+/* Remove repeated logo decoration from all interactive labels. */
+.start-project-button::before,
+.hero-primary-cta::before,
+.hero-secondary-cta::before,
+.contact-actions-minimal .button::before,
+.nav-overlay-links-refined a::before{
+  content:none!important;
+  display:none!important;
+  width:0!important;
+  height:0!important;
+  flex-basis:0!important;
+  background:none!important;
+  background-image:none!important;
+  -webkit-mask:none!important;
+  mask:none!important;
+}
+
+/* Keep the landing-page favicon mark only with the navbar wordmark. */
+.brand-refined::before{
+  content:""!important;
+  display:inline-block!important;
+  width:16px!important;
+  height:16px!important;
+  flex:0 0 16px!important;
+  background-color:transparent!important;
+  background-image:url("./assets/brand/favicon.png?v=45")!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:contain!important;
+  -webkit-mask:none!important;
+  mask:none!important;
+}
+
+/* Rebalance spacing now that CTA icons are gone. */
+.button,
+.start-project-button,
+.hero-cta-group .button,
+.contact-actions-minimal .button{
+  gap:0!important;
+}
+
+@media(max-width:700px){
+  .brand-refined::before{
+    width:15px!important;
+    height:15px!important;
+    flex-basis:15px!important;
+  }
+}
